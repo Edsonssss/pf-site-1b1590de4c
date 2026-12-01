@@ -195,6 +195,14 @@ max-width:90vw;z-index:50}
       </tr></thead><tbody id="body-iis"></tbody></table></div>
     </div>
 
+    <div class="sec">
+      <div class="sh">🔻 Долги в рублях <span class="cnt" id="hdr-debts-cnt"></span>
+        <span class="diff" id="hdr-debts-diff"></span></div>
+      <div class="tblscroll"><table id="tbl-debts"><thead><tr>
+        <th class="l">№</th><th class="l">Долг</th><th>Сумма, ₽</th><th>Доля в долгах</th><th></th>
+      </tr></thead><tbody id="body-debts"></tbody></table></div>
+    </div>
+
     <div class="tri">
       <div class="tcard">
         <div class="h">Кэш <span class="cnt" id="cash-cnt"></span></div>
@@ -219,6 +227,7 @@ max-width:90vw;z-index:50}
       <span class="big" id="fin-total">…</span>
       <span id="fin-blocked"></span>
       <span id="fin-family"></span>
+      <span id="fin-debts"></span>
       <span class="dim">цены и история остатков не изменяются</span>
     </div>
 
@@ -236,7 +245,7 @@ max-width:90vw;z-index:50}
 'use strict';
 /* =====================================================================
    edit.html — правка всех позиций портфеля (акции, фонды, кэш,
-   заблокированные, семья) с автоматическим пересчётом всех сводных
+   заблокированные, семья, долги) с автоматическим пересчётом всех сводных
    показателей. Формулы пересчёта 1:1 повторяют auto_update.py.
    Хранит ТОЛЬКО дельту правок в localStorage (ключ pf_manual_edits_v1),
    поэтому после утреннего обновления цен черновик остаётся валидным.
@@ -264,10 +273,11 @@ let BASE_SM = null;     // сводка, пересчитанная из BASE (�
 let SRC = '';           // откуда загружены данные (для шапки)
 let M = null;           // текущее состояние: BASE + правки + пересчёт
 let EDITS = emptyEdits();
-const collapsed = { stocks: true, funds: true, iis: true };  // свёрнуты ли строки «без изменений»
+const collapsed = { stocks: true, funds: true, iis: true, debts: true };  // свёрнуты ли строки «без изменений»
 
 function emptyEdits() {
-  return { v: 1, setQty: {}, setNote: {}, setBlocked: {}, setCash: null, setFamily: null, added: [], removed: [] };
+  return { v: 1, setQty: {}, setNote: {}, setBlocked: {}, setCash: null, setFamily: null,
+           setDebtVal: {}, setDebtName: {}, added: [], removed: [] };
 }
 
 /* ---------- загрузка данных: JSON (источник истины) → .js → встроенная копия ----------
@@ -349,6 +359,11 @@ function recalcSummary(d) {
   const fam = d.family || {};
   sm.family_value = fam.value || 0;                                                   // 123
   sm.total_family = r2(sm.total_value + sm.family_value);                             // 124
+  // долги в рублях — обязательства: в total_value не входят, вычитаются в total_net
+  const debtsItems = ((d.debts || {}).items || []).filter(t => !t._deleted);
+  sm.debts_value = r2(debtsItems.reduce((a, t) => a + (t.value || 0), 0));
+  sm.total_net = r2(sm.total_value - sm.debts_value);
+  sm.total_family_net = r2(sm.total_family - sm.debts_value);
   return sm;
 }
 
@@ -363,7 +378,7 @@ function merged() {
   for (const a of EDITS.added) {
     const it = clone(a.item);
     if (EDITS.removed.includes('added:' + a._key)) it._deleted = true;
-    if (a.kind === 'iis') continue;   // ИИС добавляется ниже (в d.iis.positions)
+    if (a.kind === 'iis' || a.kind === 'debt') continue;   // ИИС и долги добавляются ниже
     d[a.kind === 'stock' ? 'stocks' : 'funds'].push(it);
   }
   for (const [k, v] of Object.entries(EDITS.setQty)) {
@@ -391,6 +406,21 @@ function merged() {
     if (EDITS.removed.includes('added:' + a._key)) it._deleted = true;
     d.iis.positions.push(it);
   }
+  // долги в рублях — суммы, названия, добавленные и удалённые записи
+  if (!d.debts) d.debts = { name: 'Долги в рублях', items: [] };
+  d.debts.items = d.debts.items || [];
+  d.debts.items.forEach(t => {
+    const k = 'debts:' + t.n;
+    if (EDITS.setDebtVal[k] != null) t.value = EDITS.setDebtVal[k];
+    if (EDITS.setDebtName[k] != null) t.name = EDITS.setDebtName[k];
+    if (EDITS.removed.includes(k)) t._deleted = true;
+  });
+  for (const a of EDITS.added) {
+    if (a.kind !== 'debt') continue;
+    const it = clone(a.item);
+    if (EDITS.removed.includes('added:' + a._key)) it._deleted = true;
+    d.debts.items.push(it);
+  }
   if (EDITS.setCash != null)   d.cash.value = EDITS.setCash;
   if (EDITS.setFamily != null && d.family) d.family.value = EDITS.setFamily;
   recalcSummary(d);
@@ -400,6 +430,7 @@ const cleanDownload = d => {
   d.stocks = d.stocks.filter(s => !s._deleted);
   d.funds  = d.funds.filter(f => !f._deleted);
   if (d.iis && d.iis.positions) d.iis.positions = d.iis.positions.filter(p => !p._deleted);
+  if (d.debts && d.debts.items) d.debts.items = d.debts.items.filter(t => !t._deleted);
   (d.blocked || []).forEach(b => delete b._rate);
   return d;
 };
@@ -407,6 +438,7 @@ const cleanDownload = d => {
 /* ---------- счётчик и список изменений ---------- */
 function editCount() {
   return Object.keys(EDITS.setQty).length + Object.keys(EDITS.setNote).length + Object.keys(EDITS.setBlocked).length
+    + Object.keys(EDITS.setDebtVal).length + Object.keys(EDITS.setDebtName).length
     + (EDITS.setCash != null ? 1 : 0) + (EDITS.setFamily != null ? 1 : 0)
     + EDITS.added.filter(a => !EDITS.removed.includes('added:' + a._key)).length
     + EDITS.removed.filter(r => !r.startsWith('added:')).length;
@@ -433,20 +465,32 @@ function touchedNames() {
   for (const t of Object.keys(EDITS.setBlocked)) out.push(t);
   if (EDITS.setCash != null) out.push('кэш');
   if (EDITS.setFamily != null) out.push('сэйв жены');
+  for (const [k, v] of Object.entries(EDITS.setDebtVal)) {
+    const id = k.slice(k.indexOf(':') + 1);
+    const it = (M && M.debts ? M.debts.items : []).find(t => String(t.n) === id)
+      || (EDITS.added.find(a => a.kind === 'debt' && String(a.item.n) === id) || { item: {} }).item;
+    out.push((it && it.name ? String(it.name).slice(0, 18) : 'долг') + ' → ' + nf(v, 0));
+  }
+  for (const v of Object.values(EDITS.setDebtName)) out.push('✎ ' + String(v).slice(0, 16));
   for (const a of EDITS.added) {
     if (EDITS.removed.includes('added:' + a._key)) continue;
     out.push('+' + (a.kind === 'iis' ? a.item.ticker
-      : a.kind === 'stock' ? a.item.ticker : shortFundName(a.item)));
+      : a.kind === 'stock' ? a.item.ticker
+      : a.kind === 'debt' ? a.item.name : shortFundName(a.item)));
   }
   for (const r of EDITS.removed) {
     const c = r.indexOf(':'), kind = r.slice(0, c), id = r.slice(c + 1);
     if (kind === 'added') {
       const a = EDITS.added.find(x => 'added:' + x._key === r);
-      if (a) out.push('−' + (a.kind === 'stock' ? a.item.ticker : shortFundName(a.item)));
+      if (a) out.push('−' + (a.kind === 'stock' ? a.item.ticker
+        : a.kind === 'debt' ? a.item.name : shortFundName(a.item)));
       continue;
     }
     if (kind === 'stocks') out.push('−' + id);
-    else {
+    else if (kind === 'debts') {
+      const it = ((BASE.debts || {}).items || []).find(x => String(x.n) === id);
+      out.push('−' + (it ? it.name : 'долг'));
+    } else {
       const it = BASE.funds.find(f => String(f.n) === id);
       out.push('−' + (it ? shortFundName(it) : 'фонд'));
     }
@@ -490,6 +534,7 @@ function sanitizeDraft() {
     if (kind === 'stocks') return BASE.stocks.some(x => x.ticker === id);
     if (kind === 'funds')  return BASE.funds.some(x => String(x.n) === id);
     if (kind === 'iis')    return (BASE.iis ? BASE.iis.positions : []).some(x => x.ticker === id);
+    if (kind === 'debts')  return ((BASE.debts || {}).items || []).some(x => String(x.n) === id);
     return true;
   });
   for (const [k, v] of Object.entries(EDITS.setQty)) {
@@ -508,6 +553,16 @@ function sanitizeDraft() {
   for (const [t, v] of Object.entries(EDITS.setBlocked)) {
     const b = BASE.blocked.find(x => String(x.ticker).split(' ')[0] === t);
     if (b && b.qty === v) delete EDITS.setBlocked[t];
+  }
+  for (const [k, v] of Object.entries(EDITS.setDebtVal)) {
+    const id = k.slice(k.indexOf(':') + 1);
+    const b = ((BASE.debts || {}).items || []).find(x => String(x.n) === id);
+    if (b && b.value === v) delete EDITS.setDebtVal[k];
+  }
+  for (const [k, v] of Object.entries(EDITS.setDebtName)) {
+    const id = k.slice(k.indexOf(':') + 1);
+    const b = ((BASE.debts || {}).items || []).find(x => String(x.n) === id);
+    if (b && b.name === v) delete EDITS.setDebtName[k];
   }
   if (EDITS.setCash != null && EDITS.setCash === BASE.cash.value) EDITS.setCash = null;
   if (EDITS.setFamily != null && BASE.family && EDITS.setFamily === BASE.family.value) EDITS.setFamily = null;
@@ -680,6 +735,47 @@ function renderIis() {
   $('tbl-iis').dataset.collapsed = collapsed.iis ? '1' : '';
   return unch;
 }
+function renderDebts() {
+  const rows = [];
+  let unch = 0;
+  const items = M.debts ? M.debts.items : [];
+  for (const t of items) {
+    const key = 'debts:' + t.n;
+    const base = ((BASE.debts || {}).items || []).find(x => String(x.n) === String(t.n));
+    const addedTag = base ? '' : ' (новый)';
+    if (t._deleted) {
+      rows.push(`<tr class="del" data-key="${key}"><td class="l num">${t.n}</td>
+        <td class="l"><b>${esc(t.name)}</b>${addedTag}</td>
+        <td class="num">${nf(t.value, 2)}</td><td class="num">—</td>
+        <td><button class="undo" data-undo="${isRemoved(key) ? key : 'added:' + esc(t.name)}">вернуть ↺</button></td></tr>`);
+      continue;
+    }
+    const edited = EDITS.setDebtVal[key] != null || EDITS.setDebtName[key] != null;
+    const wasV = EDITS.setDebtVal[key] != null && base ? `<span class="was">было ${nf(base.value, 2)}</span>` : '';
+    const del = base
+      ? `<button class="x" data-del="${key}" title="Удалить долг">✕</button>`
+      : `<button class="x" data-del="added:${esc(t.name)}" title="Удалить долг">✕</button>`;
+    rows.push(`<tr data-key="${key}" class="${edited ? 'edit' : 'unch'}">
+      <td class="l num">${t.n}</td>
+      <td><input class="note-i" style="max-width:300px" data-dname="${key}" value="${esc(t.name)}" placeholder="название долга"></td>
+      <td><input class="qty" data-dval="${key}" value="${t.value}">${wasV}</td>
+      <td class="num c-share"></td>
+      <td>${del}</td></tr>`);
+    if (!edited) unch++;
+  }
+  rows.push(`<tr class="more" data-more="debts"><td colspan="5" id="exp-debts"></td></tr>`);
+  rows.push(`<tr class="addrow"><td colspan="5">+ Добавить долг:&nbsp;
+    название <input id="add-d-name" placeholder="Ипотека / кредит / займ">
+    &nbsp;сумма, ₽ <input id="add-d-value" placeholder="500000">
+    &nbsp;<button class="btn sm" id="btn-add-debt">Добавить</button>
+    <span class="lbl"> долги не входят в «Итого портфель» — вычитаются в «Чистом итоге»</span></td></tr>`);
+  rows.push(`<tr class="tot"><td colspan="2" class="l" id="db-tot-l"></td>
+    <td class="num" id="db-tot-v"></td>
+    <td colspan="2" class="l" id="db-tot-note"></td></tr>`);
+  $('body-debts').innerHTML = rows.join('');
+  $('tbl-debts').dataset.collapsed = collapsed.debts ? '1' : '';
+  return unch;
+}
 function renderTri() {
   $('cash-name').textContent = BASE.cash.name || 'Денежный остаток';
   $('cash-cnt').textContent = '1 счёт';
@@ -730,6 +826,10 @@ function renderCards() {
       <div class="s">${dd(s.funds_value, b.funds_value)} · ${nf(s.shares_pct.funds, 2)}% портфеля</div></div>
     <div class="card"><div class="t">Кэш</div><div class="v">${nf(s.cash_value)} ₽</div>
       <div class="s">${dd(s.cash_value, b.cash_value)} · ${nf(s.shares_pct.cash, 2)}% портфеля</div></div>
+    <div class="card"><div class="t">Чистый итог</div><div class="v">${nf(s.total_net != null ? s.total_net : s.total_value)} ₽</div>
+      <div class="s">портфель − долги${s.debts_value ? ` (${nf(s.debts_value)} ₽)` : ' · долгов нет'}</div></div>
+    <div class="card"><div class="t">Долги (рубли)</div><div class="v">${nf(s.debts_value || 0)} ₽</div>
+      <div class="s">обязательства · вне «Итого портфеля»</div></div>
     <div class="card"><div class="t">Дивиденды 12 мес</div><div class="v">≈${nf(s.dividends_12m_gross)} ₽</div>
       <div class="s">${dd(s.dividends_12m_gross, b.dividends_12m_gross)} · ${nf(s.dividends_12m_yield_pct, 2)}% на портфель</div></div>
     <div class="card"><div class="t">Рекомендации</div><div class="v">🟢 ${rNow.buy} · 🟡 ${rNow.hold}</div>
@@ -779,6 +879,27 @@ function refreshHeaders(unchS, unchF, unchI) {
   $('ii-tot-v').textContent = nf(s.iis_value, 2) + ' ₽';
   $('ii-tot-share').textContent = nf(s.shares_pct.iis, 2) + '% портфеля';
   $('ii-tot-note').textContent = 'доля ИИС в портфеле · входит в итог и «Семейный итог»';
+  // долги в рублях — отдельная таблица обязательств
+  const unchD = unchCount('debts');
+  const dItems = (M.debts ? M.debts.items : []).filter(x => !x._deleted);
+  const nD = dItems.length, nDb = ((BASE.debts || {}).items || []).length;
+  const ddv = r2((s.debts_value || 0) - (b.debts_value || 0));
+  $('hdr-debts-cnt').textContent = nD
+    ? `${nD} ${nD === 1 ? 'долг' : nD < 5 ? 'долга' : 'долгов'} · было ${nDb}`
+    : 'долгов нет';
+  $('hdr-debts-diff').textContent = ddv ? `Σ ${nfS(ddv, 0)} ₽` : '';
+  $('hdr-debts-diff').className = 'diff ' + (ddv > 0 ? 'up' : ddv < 0 ? 'dn' : '');
+  const md = document.querySelector('#body-debts .more');
+  if (md) {
+    md.style.display = unchD ? '' : 'none';
+    if (unchD) $('exp-debts').textContent = collapsed.debts
+      ? `… ещё ${unchD} без изменений — развернуть ▾`
+      : `свернуть неизменные долги (${unchD}) ▴`;
+  }
+  $('db-tot-l').textContent = `ИТОГО ДОЛГИ — ${nD} ${nD === 1 ? 'запись' : nD < 5 ? 'записи' : 'записей'}`;
+  $('db-tot-v').textContent = nf(s.debts_value || 0, 2) + ' ₽';
+  $('db-tot-note').textContent = 'чистый итог: ' + nf(s.total_net != null ? s.total_net : s.total_value, 0)
+    + ' ₽ · семейный чистый: ' + nf(s.total_family_net != null ? s.total_family_net : (s.total_family || s.total_value), 0) + ' ₽';
   // три карточки — расчётные части
   $('cash-eq').innerHTML = `входит в итог портфеля и доли · <b>${nf(s.shares_pct.cash, 2)}% портфеля</b>`;
   const blRub = M.blocked.reduce((a, x) => a + x.value_rub, 0);
@@ -797,6 +918,9 @@ function refreshHeaders(unchS, unchF, unchI) {
     (dTot ? ` <span class="up" style="color:${dTot > 0 ? '#9fe0ae' : '#f3b0a5'}">${nfS(dTot, 0)} ₽ (${nfS(dPct, 2)}%)</span>` : '');
   $('fin-blocked').textContent = `с заблокированными: ${nf(s.total_including_blocked)} ₽`;
   $('fin-family').textContent = `семейный итог: ${nf(s.total_family)} ₽`;
+  $('fin-debts').textContent = s.debts_value
+    ? `долги: ${nf(s.debts_value)} ₽ · чистый итог: ${nf(s.total_net)} ₽ · семейный чистый: ${nf(s.total_family_net)} ₽`
+    : '';
   // статус и счётчик правок
   const n = editCount();
   $('edit-status').innerHTML = n
@@ -814,11 +938,12 @@ function refreshChip() {
 function lightUpdate() {
   M = merged();
   const s = M.summary;
-  document.querySelectorAll('#body-stocks tr[data-key], #body-funds tr[data-key], #body-iis tr[data-key]').forEach(tr => {
+  document.querySelectorAll('#body-stocks tr[data-key], #body-funds tr[data-key], #body-iis tr[data-key], #body-debts tr[data-key]').forEach(tr => {
     const key = tr.dataset.key;
     const c = key.indexOf(':'), kind = key.slice(0, c), id = key.slice(c + 1);
-    const arr = kind === 'stocks' ? M.stocks : kind === 'iis' ? (M.iis ? M.iis.positions : []) : M.funds;
-    const it = arr.find(x => String(kind === 'funds' ? x.n : x.ticker) === id);
+    const arr = kind === 'stocks' ? M.stocks : kind === 'iis' ? (M.iis ? M.iis.positions : [])
+      : kind === 'debts' ? (M.debts ? M.debts.items : []) : M.funds;
+    const it = arr.find(x => String((kind === 'funds' || kind === 'debts') ? x.n : x.ticker) === id);
     if (!it || it._deleted) return;
     const base = kind === 'stocks'
       ? BASE.stocks.find(x => x.ticker === id)
@@ -831,8 +956,10 @@ function lightUpdate() {
       : '<span class="dtag new">новая</span>';
     const tdShare = tr.querySelector('.c-share');
     if (tdShare) tdShare.textContent = share(it.value,
-      kind === 'stocks' ? s.stocks_value : kind === 'iis' ? s.iis_value : s.funds_value);
-    tr.classList.toggle('edit', EDITS.setQty[key] != null);
+      kind === 'stocks' ? s.stocks_value : kind === 'iis' ? s.iis_value
+      : kind === 'debts' ? s.debts_value : s.funds_value);
+    tr.classList.toggle('edit', EDITS.setQty[key] != null
+      || (kind === 'debts' && (EDITS.setDebtVal[key] != null || EDITS.setDebtName[key] != null)));
   });
   renderCards();
   refreshHeaders(unchCount('stocks'), unchCount('funds'));
@@ -843,6 +970,8 @@ function unchCount(kind) {
     && EDITS.setQty['stocks:' + s.ticker] == null).length;
   if (kind === 'iis') return (M.iis ? M.iis.positions : []).filter(p => !p._deleted
     && EDITS.setQty['iis:' + p.ticker] == null && EDITS.setNote['iis:' + p.ticker] == null).length;
+  if (kind === 'debts') return (M.debts ? M.debts.items : []).filter(t => !t._deleted
+    && EDITS.setDebtVal['debts:' + t.n] == null && EDITS.setDebtName['debts:' + t.n] == null).length;
   return M.funds.filter(f => !f._deleted
     && EDITS.setQty['funds:' + f.n] == null).length;
 }
@@ -851,6 +980,7 @@ function unchCount(kind) {
 function refresh() {
   M = merged();
   const unchS = renderStocks(), unchF = renderFunds(), unchI = renderIis();
+  renderDebts();
   applyCollapse();
   renderTri();
   renderCards();
@@ -858,10 +988,11 @@ function refresh() {
   if (TBSYNC.data) syncRender();   // панель сверки перечитывает текущее M
 }
 function applyCollapse() {
-  const cs = $('tbl-stocks'), cf = $('tbl-funds'), ci = $('tbl-iis');
+  const cs = $('tbl-stocks'), cf = $('tbl-funds'), ci = $('tbl-iis'), cd = $('tbl-debts');
   cs.dataset.collapsed = collapsed.stocks ? '1' : '';
   cf.dataset.collapsed = collapsed.funds ? '1' : '';
   ci.dataset.collapsed = collapsed.iis ? '1' : '';
+  cd.dataset.collapsed = collapsed.debts ? '1' : '';
 }
 
 /* ---------- CSS-правило свёртки (однократно) ---------- */
@@ -873,6 +1004,28 @@ document.head.insertAdjacentHTML('beforeend',
 function bindStatic() {
   // ввод количества
   document.addEventListener('input', e => {
+    const dvk = e.target.dataset && e.target.dataset.dval;
+    if (dvk) {   // сумма долга — дельта без перестроения таблицы
+      const v = parseNum(e.target.value);
+      if (isNaN(v) || v < 0) { e.target.classList.add('bad'); return; }
+      e.target.classList.remove('bad');
+      const id = dvk.slice(dvk.indexOf(':') + 1);
+      const b = ((BASE.debts || {}).items || []).find(x => String(x.n) === id);
+      if (b && v === b.value) delete EDITS.setDebtVal[dvk]; else EDITS.setDebtVal[dvk] = v;
+      lightUpdate();
+      return;
+    }
+    const dnk = e.target.dataset && e.target.dataset.dname;
+    if (dnk) {   // название долга
+      const s = e.target.value.trim();
+      if (!s) { e.target.classList.add('bad'); return; }
+      e.target.classList.remove('bad');
+      const id = dnk.slice(dnk.indexOf(':') + 1);
+      const b = ((BASE.debts || {}).items || []).find(x => String(x.n) === id);
+      if (b && s === b.name) delete EDITS.setDebtName[dnk]; else EDITS.setDebtName[dnk] = s;
+      lightUpdate();
+      return;
+    }
     const nk = e.target.dataset && e.target.dataset.note;
     if (nk) {   // примечание позиции ИИС — дельта без перестроения таблицы
       const id = nk.slice(nk.indexOf(':') + 1);
@@ -951,7 +1104,7 @@ function bindStatic() {
     clearTimeout(saveT);          // отложенный автосейв не должен воскресить черновик
     EDITS = emptyEdits();
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
-    collapsed.stocks = false; collapsed.funds = false; collapsed.iis = false;  // без правок — всё развёрнуто
+    collapsed.stocks = false; collapsed.funds = false; collapsed.iis = false; collapsed.debts = false;  // без правок — всё развёрнуто
     refresh(); toast('Все правки сброшены');
   };
   $('btn-json').onclick = () => download(false);
@@ -961,16 +1114,19 @@ function bindStatic() {
     if (e.key !== 'Enter') return;
     const t = e.target, s = ['add-s-ticker', 'add-s-qty', 'add-s-price'],
           f = ['add-f-name', 'add-f-qty', 'add-f-price'],
-          i = ['add-i-ticker', 'add-i-qty', 'add-i-price'];
+          i = ['add-i-ticker', 'add-i-qty', 'add-i-price'],
+          d = ['add-d-name', 'add-d-value'];
     if (s.includes(t.id)) { addPosition('stock'); }
     else if (f.includes(t.id)) { addPosition('fund'); }
     else if (i.includes(t.id)) { addPosition('iis'); }
+    else if (d.includes(t.id)) { addDebt(); }
   });
   // добавление позиций — делегирование (кнопки пересоздаются при каждой перерисовке таблиц)
   document.addEventListener('click', e => {
     if (e.target.id === 'btn-add-stock') { addPosition('stock'); return; }
     if (e.target.id === 'btn-add-fund')  { addPosition('fund'); return; }
     if (e.target.id === 'btn-add-iis')   { addPosition('iis'); return; }
+    if (e.target.id === 'btn-add-debt')  { addDebt(); return; }
   });
   // сверка с API Т-Банка
   $('btn-sync').onclick = async () => {
@@ -1092,8 +1248,26 @@ function nextN(d, extraItems) {
   let mx = 0;
   const walk = arr => arr.forEach(x => { if (x && x.n > mx) mx = x.n; });
   walk(d.stocks); walk(d.funds); walk(d.blocked || []); if (d.cash) mx = Math.max(mx, d.cash.n || 0);
+  if (d.debts) walk(d.debts.items);
   walk(extraItems || []);
   return mx + 1;
+}
+function addDebt() {
+  const name = $('add-d-name').value.trim();
+  const value = parseNum($('add-d-value').value);
+  if (!name) { toast('Укажите название долга (ипотека, кредит, займ…)', true); return; }
+  if (isNaN(value) || value <= 0) { toast('Укажите сумму долга в рублях', true); return; }
+  if ((M.debts ? M.debts.items : []).find(t => t.name === name && !t._deleted)) {
+    toast('Такой долг уже есть — меняйте сумму в его строке', true); return;
+  }
+  const n = nextN(M, EDITS.added.map(a => a.item));
+  const it = { n, name, value: r2(value),
+    note: 'добавлено вручную ' + new Date().toISOString().slice(0, 10) + ' (edit.html)' };
+  upsertAdded('debt', name, it);
+  $('add-d-name').value = ''; $('add-d-value').value = '';
+  collapsed.debts = false;   // показать новую строку
+  refresh(); autosave();
+  toast('Долг добавлен: ' + name + ' — не забудьте скачать JSON для публикации');
 }
 async function addPosition(kind) {
   const pre = kind === 'stock' ? 'add-s-' : kind === 'iis' ? 'add-i-' : 'add-f-';

@@ -127,6 +127,11 @@ fam = d.get('family') or {}
 if fam:
     sm['family_value'] = fam.get('value', 0)
     sm['total_family'] = round(sm['total_value'] + sm['family_value'], 2)
+# долги в рублях — обязательства: в total_value не входят, вычитаются в total_net
+dv_ = d.get('debts') or {}
+sm['debts_value'] = round(sum(t.get('value', 0) for t in dv_.get('items', [])), 2)
+sm['total_net'] = round(sm['total_value'] - sm['debts_value'], 2)
+sm['total_family_net'] = round(sm.get('total_family', sm['total_value']) - sm['debts_value'], 2)
 d['meta']['date'] = str(today)
 pd = sorted({s.get('prev_date') for s in d['stocks'] if s.get('prev_date')})[-1]
 d['meta']['sources']['prices'] = (f'MOEX ISS: текущие цены — {today.strftime("%d.%m.%Y")} (интрадей), '
@@ -144,6 +149,7 @@ rec = {'date': str(today), 'stocks': sm['stocks_value'], 'funds': sm['funds_valu
        'blocked_rub': sm.get('blocked_value_rub', 0), 'iis': sm.get('iis_value', 0), 'total': sm['total_value'],
        'total_incl_blocked': sm.get('total_including_blocked', sm['total_value']),
        'total_family': sm.get('total_family', sm['total_value']),
+       'debts': sm.get('debts_value', 0), 'total_net': sm.get('total_net', sm['total_value']),
        'source': 'автообновление GitHub Actions' if os.environ.get('GITHUB_ACTIONS') else 'автообновление'}
 hist['days'] = sorted([x for x in hist['days'] if x.get('date') != str(today)] + [rec],
                       key=lambda x: x['date'])
