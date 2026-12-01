@@ -78,6 +78,7 @@ for u in list(d['upcoming_dividends']):
 FUND_URL = {'ОПИФ «Флагманский»': 'https://investfunds.ru/funds/10353/',
             'ОПИФ «Рублевые перспективы»': 'https://investfunds.ru/funds/11073/',
             'БПИФ «БКС Денежный рынок» (BCSD)': 'https://investfunds.ru/funds/10831/',
+            'БПИФ «Фонд Сберегательный» (SBMM)': 'https://investfunds.ru/funds/7373/',
             'БПИФ «Т-Капитал Денежный рынок» (TMON) · осн': 'https://investfunds.ru/funds/8628/',
             'БПИФ «Т-Капитал Денежный рынок» (TMON) · ИИС': 'https://investfunds.ru/funds/8628/'}
 def fund_nav(u):
