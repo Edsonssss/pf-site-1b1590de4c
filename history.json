@@ -927,17 +927,17 @@
   },
   {
    "date": "2026-12-01",
-   "stocks": 672565.06,
+   "stocks": 672883.06,
    "funds": 714052.96,
    "cash": 30000,
    "save_wife": 610000,
    "blocked_rub": 20384.83,
    "iis": 40135.2,
-   "total": 1456753.22,
-   "total_incl_blocked": 1477138.05,
-   "total_family": 2066753.22,
+   "total": 1457071.22,
+   "total_incl_blocked": 1477456.05,
+   "total_family": 2067071.22,
    "debts": 0,
-   "total_net": 1456753.22,
+   "total_net": 1457071.22,
    "source": "автообновление"
   }
  ]
