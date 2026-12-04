@@ -972,17 +972,17 @@
   },
   {
    "date": "2026-12-04",
-   "stocks": 668820.61,
-   "funds": 709242.98,
+   "stocks": 666022.09,
+   "funds": 709306.11,
    "cash": 30000,
-   "save_wife": 510000,
+   "save_wife": 960000,
    "blocked_rub": 20384.83,
    "iis": 40135.2,
-   "total": 1448198.79,
-   "total_incl_blocked": 1468583.62,
-   "total_family": 1958198.79,
+   "total": 1445463.4,
+   "total_incl_blocked": 1465848.23,
+   "total_family": 2405463.4,
    "debts": 100000,
-   "total_net": 1348198.79,
+   "total_net": 1345463.4,
    "source": "автообновление GitHub Actions"
   }
  ]
