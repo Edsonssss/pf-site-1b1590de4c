@@ -1,13 +1,13 @@
 {
  "account": "2136583875",
- "generated_at": "2026-12-06 14:30:06",
+ "generated_at": "2026-12-07 17:12:15",
  "totals": {
   "totalAmountBonds": {
-   "value": 40735.6,
+   "value": 40543.6,
    "currency": "rub"
   },
   "totalAmountEtf": {
-   "value": 507.39,
+   "value": 507.54,
    "currency": "rub"
   },
   "totalAmountCurrencies": {
@@ -15,7 +15,7 @@
    "currency": "rub"
   },
   "totalAmountPortfolio": {
-   "value": 41273.18,
+   "value": 41081.33,
    "currency": "rub"
   }
  },
@@ -28,13 +28,13 @@
    "instrumentType": "Bond",
    "currency": "rub",
    "qty": 40.0,
-   "price": 1018.39,
-   "price_raw_pct_nominal": "1005.9 ₽ + НКД 12.49",
+   "price": 1013.59,
+   "price_raw_pct_nominal": "1001.1 ₽ + НКД 12.49",
    "nominal": 1000.0,
    "nkd": 12.49,
    "avg_price": 998.6,
-   "value": 40735.6,
-   "expected_yield": 292.7,
+   "value": 40543.6,
+   "expected_yield": 100.7,
    "blocked": false
   },
   {
@@ -62,13 +62,13 @@
    "instrumentType": "Etf",
    "currency": "rub",
    "qty": 3.0,
-   "price": 169.13,
+   "price": 169.18,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 167.98,
-   "value": 507.39,
-   "expected_yield": 3.45,
+   "value": 507.54,
+   "expected_yield": 3.6,
    "blocked": false
   }
  ]
