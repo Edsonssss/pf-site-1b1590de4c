@@ -1002,17 +1002,17 @@
   },
   {
    "date": "2026-12-08",
-   "stocks": 656234.04,
-   "funds": 705690.05,
+   "stocks": 609514.75,
+   "funds": 755352.53,
    "cash": 30000,
    "save_wife": 960000,
    "blocked_rub": 20384.83,
-   "iis": 40135.2,
-   "total": 1432059.29,
-   "total_incl_blocked": 1452444.12,
-   "total_family": 2392059.29,
+   "iis": 104819.8,
+   "total": 1499687.08,
+   "total_incl_blocked": 1520071.91,
+   "total_family": 2459687.08,
    "debts": 100000,
-   "total_net": 1332059.29,
+   "total_net": 1399687.08,
    "source": "автообновление GitHub Actions"
   }
  ]
