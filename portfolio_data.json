@@ -42,11 +42,9 @@
   "blocked_value_rub": 20384.83,
   "total_including_blocked": 1520071.91,
   "family_value": 960000,
-  "total_family": 2459687.08,
+  "total_family": 2359687.08,
   "iis_value": 104819.8,
-  "debts_value": 100000,
-  "total_net": 1399687.08,
-  "total_family_net": 2359687.08
+  "debts_value": 100000
  },
  "macro": {
   "key_rate_pct": 14,
@@ -633,10 +631,10 @@
    "dividend_next": null,
    "dividend_date": "",
    "dividend_status": "облигация",
-   "div_yield_12m_pct": 0,
+   "div_yield_12m_pct": 0.0,
    "note": "добавлено сверкой API Т-Банка 2026-12-08 · облигация: цена = % номинала + НКД, конвейер её не обновляет",
    "prev_close": 1017.26,
-   "day_change_pct": 0,
+   "day_change_pct": 0.0,
    "prev_date": "2026-12-08"
   }
  ],
@@ -1862,10 +1860,9 @@
    "iis": 104819.8,
    "total": 1499687.08,
    "total_incl_blocked": 1520071.91,
-   "total_family": 2459687.08,
+   "total_family": 2359687.08,
    "debts": 100000,
-   "total_net": 1399687.08,
-   "source": "автообновление GitHub Actions"
+   "source": "автообновление"
   }
  ]
 }
