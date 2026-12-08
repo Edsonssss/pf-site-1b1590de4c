@@ -356,14 +356,12 @@ function recalcSummary(d) {
   sm.blocked_value_usd = r2(d.blocked.reduce((a, b) => a + b.value_usd, 0));
   sm.blocked_value_rub = r2(d.blocked.reduce((a, b) => a + b.value_rub, 0));          // 119
   sm.total_including_blocked = r2(sm.total_value + sm.blocked_value_rub);             // 120
-  const fam = d.family || {};
-  sm.family_value = fam.value || 0;                                                   // 123
-  sm.total_family = r2(sm.total_value + sm.family_value);                             // 124
-  // долги в рублях — обязательства: в total_value не входят, вычитаются в total_net
+  // долги в рублях — обязательства: в total_value не входят, уменьшают семейный итог
   const debtsItems = ((d.debts || {}).items || []).filter(t => !t._deleted);
   sm.debts_value = r2(debtsItems.reduce((a, t) => a + (t.value || 0), 0));
-  sm.total_net = r2(sm.total_value - sm.debts_value);
-  sm.total_family_net = r2(sm.total_family - sm.debts_value);
+  const fam = d.family || {};
+  sm.family_value = fam.value || 0;                                                   // 123
+  sm.total_family = r2(sm.total_value + sm.family_value - sm.debts_value);            // 124 — за вычетом долгов
   return sm;
 }
 
@@ -768,7 +766,7 @@ function renderDebts() {
     название <input id="add-d-name" placeholder="Ипотека / кредит / займ">
     &nbsp;сумма, ₽ <input id="add-d-value" placeholder="500000">
     &nbsp;<button class="btn sm" id="btn-add-debt">Добавить</button>
-    <span class="lbl"> долги не входят в «Итого портфель» — вычитаются в «Чистом итоге»</span></td></tr>`);
+    <span class="lbl"> долги не входят в «Итого портфель» — вычитаются из «Семейного итога»</span></td></tr>`);
   rows.push(`<tr class="tot"><td colspan="2" class="l" id="db-tot-l"></td>
     <td class="num" id="db-tot-v"></td>
     <td colspan="2" class="l" id="db-tot-note"></td></tr>`);
@@ -826,10 +824,8 @@ function renderCards() {
       <div class="s">${dd(s.funds_value, b.funds_value)} · ${nf(s.shares_pct.funds, 2)}% портфеля</div></div>
     <div class="card"><div class="t">Кэш</div><div class="v">${nf(s.cash_value)} ₽</div>
       <div class="s">${dd(s.cash_value, b.cash_value)} · ${nf(s.shares_pct.cash, 2)}% портфеля</div></div>
-    <div class="card"><div class="t">Чистый итог</div><div class="v">${nf(s.total_net != null ? s.total_net : s.total_value)} ₽</div>
-      <div class="s">портфель − долги${s.debts_value ? ` (${nf(s.debts_value)} ₽)` : ' · долгов нет'}</div></div>
     <div class="card"><div class="t">Долги (рубли)</div><div class="v">${nf(s.debts_value || 0)} ₽</div>
-      <div class="s">обязательства · вне «Итого портфеля»</div></div>
+      <div class="s">обязательства · вычитаются из «Семейного итога»${s.debts_value ? ` (${nf(s.total_family)} ₽)` : ''}</div></div>
     <div class="card"><div class="t">Дивиденды 12 мес</div><div class="v">≈${nf(s.dividends_12m_gross)} ₽</div>
       <div class="s">${dd(s.dividends_12m_gross, b.dividends_12m_gross)} · ${nf(s.dividends_12m_yield_pct, 2)}% на портфель</div></div>
     <div class="card"><div class="t">Рекомендации</div><div class="v">🟢 ${rNow.buy} · 🟡 ${rNow.hold}</div>
@@ -898,8 +894,7 @@ function refreshHeaders(unchS, unchF, unchI) {
   }
   $('db-tot-l').textContent = `ИТОГО ДОЛГИ — ${nD} ${nD === 1 ? 'запись' : nD < 5 ? 'записи' : 'записей'}`;
   $('db-tot-v').textContent = nf(s.debts_value || 0, 2) + ' ₽';
-  $('db-tot-note').textContent = 'чистый итог: ' + nf(s.total_net != null ? s.total_net : s.total_value, 0)
-    + ' ₽ · семейный чистый: ' + nf(s.total_family_net != null ? s.total_family_net : (s.total_family || s.total_value), 0) + ' ₽';
+  $('db-tot-note').textContent = 'учитываются в семейном итоге: ' + nf(s.total_family, 0) + ' ₽';
   // три карточки — расчётные части
   $('cash-eq').innerHTML = `входит в итог портфеля и доли · <b>${nf(s.shares_pct.cash, 2)}% портфеля</b>`;
   const blRub = M.blocked.reduce((a, x) => a + x.value_rub, 0);
@@ -919,7 +914,7 @@ function refreshHeaders(unchS, unchF, unchI) {
   $('fin-blocked').textContent = `с заблокированными: ${nf(s.total_including_blocked)} ₽`;
   $('fin-family').textContent = `семейный итог: ${nf(s.total_family)} ₽`;
   $('fin-debts').textContent = s.debts_value
-    ? `долги: ${nf(s.debts_value)} ₽ · чистый итог: ${nf(s.total_net)} ₽ · семейный чистый: ${nf(s.total_family_net)} ₽`
+    ? `долги: ${nf(s.debts_value)} ₽ · учтены в семейном итоге: ${nf(s.total_family)} ₽`
     : '';
   // статус и счётчик правок
   const n = editCount();
