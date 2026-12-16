@@ -1,17 +1,17 @@
 {
  "account": "2136583875",
- "generated_at": "2026-12-14 22:52:55",
+ "generated_at": "2026-12-16 01:20:13",
  "totals": {
   "totalAmountShares": {
-   "value": 64922.6,
+   "value": 64534.4,
    "currency": "rub"
   },
   "totalAmountBonds": {
-   "value": 40029.6,
+   "value": 40046.4,
    "currency": "rub"
   },
   "totalAmountEtf": {
-   "value": 1356.72,
+   "value": 1357.12,
    "currency": "rub"
   },
   "totalAmountCurrencies": {
@@ -19,7 +19,7 @@
    "currency": "rub"
   },
   "totalAmountPortfolio": {
-   "value": 106327.3,
+   "value": 105956.3,
    "currency": "rub"
   }
  },
@@ -32,13 +32,13 @@
    "instrumentType": "Bond",
    "currency": "rub",
    "qty": 40.0,
-   "price": 1000.74,
-   "price_raw_pct_nominal": "999.7 ₽ + НКД 1.04",
+   "price": 1001.16,
+   "price_raw_pct_nominal": "999.6 ₽ + НКД 1.56",
    "nominal": 1000.0,
-   "nkd": 1.04,
+   "nkd": 1.56,
    "avg_price": 998.6,
-   "value": 40029.6,
-   "expected_yield": 44.7,
+   "value": 40046.4,
+   "expected_yield": 40.7,
    "blocked": false
   },
   {
@@ -66,13 +66,13 @@
    "instrumentType": "Etf",
    "currency": "rub",
    "qty": 8.0,
-   "price": 169.59,
+   "price": 169.64,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 168.94,
-   "value": 1356.72,
-   "expected_yield": 5.19,
+   "value": 1357.12,
+   "expected_yield": 5.59,
    "blocked": false
   },
   {
@@ -83,13 +83,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 160.0,
-   "price": 281.36,
+   "price": 279.44,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 282.12,
-   "value": 45017.6,
-   "expected_yield": -121.6,
+   "value": 44710.4,
+   "expected_yield": -428.8,
    "blocked": false
   },
   {
@@ -100,13 +100,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 6.0,
-   "price": 3317.5,
+   "price": 3304.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 3273.3,
-   "value": 19905.0,
-   "expected_yield": 265.0,
+   "value": 19824.0,
+   "expected_yield": 184.0,
    "blocked": false
   }
  ]
