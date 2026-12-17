@@ -1,25 +1,25 @@
 {
  "account": "2136583875",
- "generated_at": "2026-12-16 16:04:49",
+ "generated_at": "2026-12-17 11:45:41",
  "totals": {
   "totalAmountShares": {
-   "value": 64638.0,
+   "value": 64840.8,
    "currency": "rub"
   },
   "totalAmountBonds": {
-   "value": 40078.4,
+   "value": 40079.2,
    "currency": "rub"
   },
   "totalAmountEtf": {
-   "value": 1357.6,
+   "value": 1358.08,
    "currency": "rub"
   },
   "totalAmountCurrencies": {
-   "value": 18.38,
+   "value": 686.38,
    "currency": "rub"
   },
   "totalAmountPortfolio": {
-   "value": 106092.38,
+   "value": 106964.46,
    "currency": "rub"
   }
  },
@@ -32,13 +32,13 @@
    "instrumentType": "Bond",
    "currency": "rub",
    "qty": 40.0,
-   "price": 1001.96,
-   "price_raw_pct_nominal": "1000.4 ₽ + НКД 1.56",
+   "price": 1001.98,
+   "price_raw_pct_nominal": "999.9 ₽ + НКД 2.08",
    "nominal": 1000.0,
-   "nkd": 1.56,
+   "nkd": 2.08,
    "avg_price": 998.6,
-   "value": 40078.4,
-   "expected_yield": 72.7,
+   "value": 40079.2,
+   "expected_yield": 52.7,
    "blocked": false
   },
   {
@@ -48,13 +48,13 @@
    "name": "Российский рубль",
    "instrumentType": "Currency",
    "currency": "rub",
-   "qty": 18.38,
+   "qty": 686.38,
    "price": 1.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 1.0,
-   "value": 18.38,
+   "value": 686.38,
    "expected_yield": 0.0,
    "blocked": false
   },
@@ -66,13 +66,13 @@
    "instrumentType": "Etf",
    "currency": "rub",
    "qty": 8.0,
-   "price": 169.7,
+   "price": 169.76,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 168.94,
-   "value": 1357.6,
-   "expected_yield": 6.07,
+   "value": 1358.08,
+   "expected_yield": 6.55,
    "blocked": false
   },
   {
@@ -83,13 +83,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 160.0,
-   "price": 279.6,
+   "price": 279.18,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 282.12,
-   "value": 44736.0,
-   "expected_yield": -403.2,
+   "value": 44668.8,
+   "expected_yield": -470.4,
    "blocked": false
   },
   {
@@ -100,13 +100,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 6.0,
-   "price": 3317.0,
+   "price": 3362.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 3273.3,
-   "value": 19902.0,
-   "expected_yield": 262.0,
+   "value": 20172.0,
+   "expected_yield": 532.0,
    "blocked": false
   }
  ]
