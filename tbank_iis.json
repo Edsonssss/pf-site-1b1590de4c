@@ -1,17 +1,17 @@
 {
  "account": "2136583875",
- "generated_at": "2026-12-17 11:45:41",
+ "generated_at": "2026-12-18 11:26:46",
  "totals": {
   "totalAmountShares": {
-   "value": 64840.8,
+   "value": 63746.0,
    "currency": "rub"
   },
   "totalAmountBonds": {
-   "value": 40079.2,
+   "value": 40141.6,
    "currency": "rub"
   },
   "totalAmountEtf": {
-   "value": 1358.08,
+   "value": 1359.2,
    "currency": "rub"
   },
   "totalAmountCurrencies": {
@@ -19,7 +19,7 @@
    "currency": "rub"
   },
   "totalAmountPortfolio": {
-   "value": 106964.46,
+   "value": 105933.18,
    "currency": "rub"
   }
  },
@@ -32,12 +32,12 @@
    "instrumentType": "Bond",
    "currency": "rub",
    "qty": 40.0,
-   "price": 1001.98,
-   "price_raw_pct_nominal": "999.9 ₽ + НКД 2.08",
+   "price": 1003.54,
+   "price_raw_pct_nominal": "999.9 ₽ + НКД 3.64",
    "nominal": 1000.0,
-   "nkd": 2.08,
+   "nkd": 3.64,
    "avg_price": 998.6,
-   "value": 40079.2,
+   "value": 40141.6,
    "expected_yield": 52.7,
    "blocked": false
   },
@@ -66,13 +66,13 @@
    "instrumentType": "Etf",
    "currency": "rub",
    "qty": 8.0,
-   "price": 169.76,
+   "price": 169.9,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 168.94,
-   "value": 1358.08,
-   "expected_yield": 6.55,
+   "value": 1359.2,
+   "expected_yield": 7.67,
    "blocked": false
   },
   {
@@ -83,13 +83,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 160.0,
-   "price": 279.18,
+   "price": 276.2,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 282.12,
-   "value": 44668.8,
-   "expected_yield": -470.4,
+   "value": 44192.0,
+   "expected_yield": -947.2,
    "blocked": false
   },
   {
@@ -100,13 +100,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 6.0,
-   "price": 3362.0,
+   "price": 3259.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 3273.3,
-   "value": 20172.0,
-   "expected_yield": 532.0,
+   "value": 19554.0,
+   "expected_yield": -86.0,
    "blocked": false
   }
  ]
