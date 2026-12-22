@@ -1,33 +1,33 @@
 {
  "meta": {
   "title": "Инвестиционный портфель — сводные прогнозы Т-Банка и дивиденды",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "currency": "RUB",
   "sources": {
-   "forecasts": "T-Invest API (консенсус-прогнозы аналитиков) — на 21.12.2026 (автообновление GitHub Actions)",
+   "forecasts": "T-Invest API (консенсус-прогнозы аналитиков) — на 22.12.2026 (автообновление GitHub Actions)",
    "dividends": "tbank.ru/invest/stocks/<тикер>/dividends/ + smart-lab.ru/dividends (08.10.2026)",
    "strategy": "Т-Инвестиции, стратегия по рынку акций от 01.08.2026",
    "funds": "investfunds.ru — стоимости паёв на 07.10.2026",
    "macro": "cbr.ru — ключевая ставка 14,00% (решение от 11.09.2026)",
    "prev_close": "iss.moex.com (MOEX ISS, блок securities.PREVPRICE) — цены закрытия 07.10.2026",
-   "prices": "MOEX ISS: текущие цены — 21.12.2026 (интрадей), цены закрытия — 21.12.2026; автообновление GitHub Actions",
+   "prices": "MOEX ISS: текущие цены — 22.12.2026 (интрадей), цены закрытия — 21.12.2026; автообновление GitHub Actions",
    "iis": "MOEX ISS — цены облигаций (% номинала + НКД) и купоны 17.11.2026; auto_update.py, второй счёт ИИС"
   },
   "disclaimer": "Материал носит информационный характер и не является индивидуальной инвестиционной рекомендацией. Прогнозные дивиденды не гарантированы.",
-  "forecasts_date": "2026-12-21"
+  "forecasts_date": "2026-12-22"
  },
  "summary": {
-  "total_value": 1456498.12,
-  "stocks_value": 318189.96,
-  "funds_value": 707914.45,
+  "total_value": 1451407.94,
+  "stocks_value": 316725.04,
+  "funds_value": 704289.19,
   "cash_value": 30000,
   "shares_pct": {
-   "stocks": 21.85,
-   "funds": 48.6,
-   "cash": 2.06,
-   "iis": 27.49
+   "stocks": 21.82,
+   "funds": 48.52,
+   "cash": 2.07,
+   "iis": 27.59
   },
-  "weighted_upside_pct": 43.3,
+  "weighted_upside_pct": 43.6,
   "recommendations": {
    "buy": 12,
    "hold": 12,
@@ -36,13 +36,13 @@
   },
   "upcoming_dividends_gross": 0,
   "upcoming_dividends_net_13pct": 0.0,
-  "dividends_12m_gross": 22102.88,
-  "dividends_12m_yield_pct": 1.52,
+  "dividends_12m_gross": 20802.88,
+  "dividends_12m_yield_pct": 1.43,
   "blocked_value_usd": 243.06,
   "blocked_value_rub": 20384.83,
-  "total_including_blocked": 1476882.95,
+  "total_including_blocked": 1471792.77,
   "family_value": 1035000,
-  "total_family": 2391498.12,
+  "total_family": 2386407.94,
   "iis_value": 400393.71,
   "debts_value": 100000
  },
@@ -73,12 +73,12 @@
    "ticker": "TRNFP",
    "name": "Транснефть-п (докуплено)",
    "qty": 29,
-   "current_price": 954.4,
-   "value": 27677.6,
+   "current_price": 956,
+   "value": 27724,
    "recommendation": "Покупать",
-   "target_price": 1393.4,
-   "upside_pct": 46.0,
-   "range_min": 1100.0,
+   "target_price": 1350.36,
+   "upside_pct": 41.25,
+   "range_min": 920.0,
    "range_max": 1650.0,
    "dividend_next": "≈200+ (оценка)",
    "dividend_date": "ожидается июль 2027",
@@ -86,21 +86,21 @@
    "div_yield_12m_pct": 21.4,
    "note": "",
    "prev_close": 971.8,
-   "day_change_pct": -1.79,
+   "day_change_pct": -1.63,
    "prev_date": "2026-12-18",
-   "n_forecasts": 10,
-   "prognosis_date": "2026-12-21"
+   "n_forecasts": 11,
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 10,
    "ticker": "GMKN",
    "name": "Норникель",
    "qty": 210,
-   "current_price": 100.76,
-   "value": 21159.6,
+   "current_price": 100.22,
+   "value": 21046.2,
    "recommendation": "Покупать",
    "target_price": 154.28,
-   "upside_pct": 53.12,
+   "upside_pct": 53.94,
    "range_min": 131.0,
    "range_max": 201.0,
    "dividend_next": null,
@@ -109,44 +109,44 @@
    "div_yield_12m_pct": 1.8,
    "note": "",
    "prev_close": 101.9,
-   "day_change_pct": -1.12,
+   "day_change_pct": -1.65,
    "prev_date": "2026-12-18",
    "n_forecasts": 12,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 12,
    "ticker": "SIBN",
    "name": "Газпром нефть",
    "qty": 35,
-   "current_price": 480.8,
-   "value": 16828.0,
+   "current_price": 478,
+   "value": 16730,
    "recommendation": "Держать",
    "target_price": 563.73,
-   "upside_pct": 17.25,
+   "upside_pct": 17.94,
    "range_min": 500.0,
    "range_max": 640.0,
    "dividend_next": null,
    "dividend_date": "отсечка 13.10.2026 (42,51 ₽), выплата в конце октября",
    "dividend_status": "зафиксирован",
-   "div_yield_12m_pct": 14.7,
+   "div_yield_12m_pct": 14.8,
    "note": "",
    "prev_close": 491.05,
-   "day_change_pct": -2.09,
+   "day_change_pct": -2.66,
    "prev_date": "2026-12-18",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 13,
    "ticker": "PHOR",
    "name": "ФосАгро",
    "qty": 4,
-   "current_price": 4651,
-   "value": 18604,
+   "current_price": 4629,
+   "value": 18516,
    "recommendation": "Держать",
    "target_price": 5889.3,
-   "upside_pct": 26.62,
+   "upside_pct": 27.23,
    "range_min": 4000.0,
    "range_max": 7500.0,
    "dividend_next": "не объявлен",
@@ -155,44 +155,44 @@
    "div_yield_12m_pct": 0.0,
    "note": "",
    "prev_close": 4752,
-   "day_change_pct": -2.13,
+   "day_change_pct": -2.59,
    "prev_date": "2026-12-18",
    "n_forecasts": 10,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 15,
    "ticker": "MTSS",
    "name": "МТС",
    "qty": 150,
-   "current_price": 162.35,
-   "value": 24352.5,
+   "current_price": 161.35,
+   "value": 24202.5,
    "recommendation": "Покупать",
    "target_price": 239.84,
-   "upside_pct": 47.73,
+   "upside_pct": 48.65,
    "range_min": 160.0,
    "range_max": 300.0,
    "dividend_next": "≈35 (оценка)",
    "dividend_date": "ожидается июль 2027",
    "dividend_status": "прогноз по истории",
-   "div_yield_12m_pct": 21.6,
+   "div_yield_12m_pct": 21.7,
    "note": "",
    "prev_close": 166.1,
-   "day_change_pct": -2.26,
+   "day_change_pct": -2.86,
    "prev_date": "2026-12-18",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 16,
    "ticker": "FESH",
    "name": "ДВМП (FESCO)",
    "qty": 314,
-   "current_price": 71.04,
-   "value": 22306.56,
+   "current_price": 70.91,
+   "value": 22265.74,
    "recommendation": "Покупать",
    "target_price": 80.0,
-   "upside_pct": 12.61,
+   "upside_pct": 12.82,
    "range_min": 80.0,
    "range_max": 80.0,
    "dividend_next": null,
@@ -201,21 +201,21 @@
    "div_yield_12m_pct": 0.0,
    "note": "",
    "prev_close": 73.04,
-   "day_change_pct": -2.74,
+   "day_change_pct": -2.92,
    "prev_date": "2026-12-18",
    "n_forecasts": 2,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 18,
    "ticker": "NLMK",
    "name": "НЛМК",
    "qty": 400,
-   "current_price": 59.14,
-   "value": 23656.0,
+   "current_price": 58.32,
+   "value": 23328.0,
    "recommendation": "Держать",
    "target_price": 88.91,
-   "upside_pct": 50.34,
+   "upside_pct": 52.45,
    "range_min": 74.1,
    "range_max": 109.0,
    "dividend_next": null,
@@ -224,33 +224,33 @@
    "div_yield_12m_pct": 0.0,
    "note": "",
    "prev_close": 59.6,
-   "day_change_pct": -0.77,
+   "day_change_pct": -2.15,
    "prev_date": "2026-12-18",
    "n_forecasts": 12,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 20,
    "ticker": "PLZL",
    "name": "Полюс",
    "qty": 19,
-   "current_price": 788.8,
-   "value": 14987.2,
+   "current_price": 766.8,
+   "value": 14569.2,
    "recommendation": "Покупать",
    "target_price": 1459.18,
-   "upside_pct": 84.99,
+   "upside_pct": 90.29,
    "range_min": 1000.0,
    "range_max": 1720.0,
    "dividend_next": "≈30–40 (оценка)",
    "dividend_date": "ожидается декабрь 2026",
    "dividend_status": "прогноз по истории",
-   "div_yield_12m_pct": 15.4,
+   "div_yield_12m_pct": 15.9,
    "note": "",
    "prev_close": 825.2,
-   "day_change_pct": -4.41,
+   "day_change_pct": -7.08,
    "prev_date": "2026-12-18",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 21,
@@ -273,15 +273,15 @@
    "day_change_pct": -3.12,
    "prev_date": "2026-12-18",
    "n_forecasts": 8,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 23,
    "ticker": "PMSB",
    "name": "Пермэнергосбыт",
    "qty": 50,
-   "current_price": 405.2,
-   "value": 20260.0,
+   "current_price": 404,
+   "value": 20200,
    "recommendation": null,
    "target_price": null,
    "upside_pct": null,
@@ -290,10 +290,10 @@
    "dividend_next": "≈20–30 (оценка, промежуточные)",
    "dividend_date": "ожидается декабрь 2026",
    "dividend_status": "прогноз по истории",
-   "div_yield_12m_pct": 14.3,
+   "div_yield_12m_pct": 7.9,
    "note": "У Т-Банка и Интерфакса сводного прогноза нет (3-й эшелон). Инвестидеи БКС (авг. 2026): цели 319–380 ₽ — рынок уже выше (~435 ₽ на 14.10). Дивидендная история: за 2025 г. 32 ₽ (~7,4%).",
    "prev_close": 413.6,
-   "day_change_pct": -2.03,
+   "day_change_pct": -2.32,
    "prev_date": "2026-12-18"
   },
   {
@@ -301,11 +301,11 @@
    "ticker": "MTLRP",
    "name": "Мечел-п",
    "qty": 340,
-   "current_price": 30.7,
-   "value": 10438.0,
+   "current_price": 30.25,
+   "value": 10285.0,
    "recommendation": "Держать",
    "target_price": 48.8,
-   "upside_pct": 58.96,
+   "upside_pct": 61.32,
    "range_min": 33.0,
    "range_max": 85.0,
    "dividend_next": null,
@@ -314,21 +314,21 @@
    "div_yield_12m_pct": 0.0,
    "note": "",
    "prev_close": 31.95,
-   "day_change_pct": -3.91,
+   "day_change_pct": -5.32,
    "prev_date": "2026-12-18",
    "n_forecasts": 5,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 32,
    "ticker": "NVTK",
    "name": "НОВАТЭК",
    "qty": 23,
-   "current_price": 883.5,
-   "value": 20320.5,
+   "current_price": 880.8,
+   "value": 20258.4,
    "recommendation": "Покупать",
    "target_price": 1395.3,
-   "upside_pct": 57.93,
+   "upside_pct": 58.41,
    "range_min": 1100.0,
    "range_max": 1650.0,
    "dividend_next": "≈45–50 (оценка)",
@@ -337,10 +337,10 @@
    "div_yield_12m_pct": 0.0,
    "note": "Куплено 28.10.2026 (10 шт). Сводный прогноз Т-Банка от 28.10.2026: Покупать, цель 1 437,8 ₽, диапазон 1 100–1 650. Дивиденды 2 раза в год (апрель/октябрь): последние отсечки 12.10.2026 (35,5 ₽) и 13.04.2026 (47,23 ₽) — обе до покупки. Доходность за 12 мес ≈ 6,8% (82,73 ₽/акция).",
    "prev_close": 905.9,
-   "day_change_pct": -2.47,
+   "day_change_pct": -2.77,
    "prev_date": "2026-12-18",
    "n_forecasts": 10,
-   "prognosis_date": "2026-12-21"
+   "prognosis_date": "2026-12-22"
   },
   {
    "n": 36,
@@ -392,16 +392,16 @@
    "manager": "УК «ГЕРОИ»",
    "type": "Смешанный: акции + рублёвые и валютные облигации, хеджирование фьючерсами",
    "qty": 341.3,
-   "current_nav": 865.25,
-   "value": 295309.83,
+   "current_nav": 857.05,
+   "value": 292511.16,
    "performance_pct": {
     "m1": -7.54,
-    "m3": -0.08,
-    "m6": -4.88,
-    "y1": -4.43
+    "m3": -2.0,
+    "m6": -4.97,
+    "y1": -5.43
    },
    "forecast": "Целевых цен аналитиков на фонды нет. Перспектива = рынок акций и облигаций: Т-Инвестиции ждут IMOEX 2300–2500 п. к концу 2026 и 2600–2900 п. за 12 мес. Выплат нет — доход реинвестируется в пай.",
-   "nav_date": "17.12.2026"
+   "nav_date": "18.12.2026"
   },
   {
    "n": 27,
@@ -409,16 +409,16 @@
    "manager": "УК «ГЕРОИ»",
    "type": "Рублёвые облигации (ОФЗ до 100%)",
    "qty": 146.3,
-   "current_nav": 1722.88,
-   "value": 252057.34,
+   "current_nav": 1717.23,
+   "value": 251230.75,
    "performance_pct": {
-    "m1": -1.21,
-    "m3": 0.57,
-    "m6": 2.48,
-    "y1": 12.28
+    "m1": -1.23,
+    "m3": 0.29,
+    "m6": 2.18,
+    "y1": 11.79
    },
    "forecast": "Цель УК — «ключевая ставка +1–2%» ≈ 15–16% годовых при ставке 14%. При снижении ставки ЦБ — дополнительный рост за счёт переоценки облигаций. Выплат нет.",
-   "nav_date": "17.12.2026"
+   "nav_date": "18.12.2026"
   },
   {
    "n": 30,
@@ -505,7 +505,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-08",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 38,
@@ -530,7 +530,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-08",
     "n_forecasts": 12,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 37,
@@ -555,7 +555,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 14,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 38,
@@ -580,7 +580,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 14,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 39,
@@ -605,7 +605,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 40,
@@ -630,7 +630,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 41,
@@ -655,7 +655,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 5,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 42,
@@ -680,7 +680,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 12,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 43,
@@ -705,7 +705,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 2,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 44,
@@ -753,7 +753,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 1,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 46,
@@ -778,7 +778,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 11,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 47,
@@ -803,7 +803,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 11,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    },
    {
     "n": 48,
@@ -828,7 +828,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 2,
-    "prognosis_date": "2026-12-21"
+    "prognosis_date": "2026-12-22"
    }
   ]
  },
@@ -864,18 +864,6 @@
   "note": "Отдельный блок: не учитывается в долях, потенциале и дивидендных расчётах основного портфеля; входит только в семейный итог. Доходность — по тарифу «Сэйв» её аккаунта."
  },
  "history": [
-  {
-   "date": "2023-04-01",
-   "stocks": 190000.0,
-   "funds": 187000.0,
-   "cash": null,
-   "save_wife": 60000.0,
-   "blocked_rub": null,
-   "total": 377000.0,
-   "total_incl_blocked": null,
-   "total_family": 437000.0,
-   "source": "помесячные данные пользователя: остатки на 1-е число (Сэйв жены; Тинькоф — акции; IH+БКС — фонды; кэш не указан)"
-  },
   {
    "date": "2023-05-01",
    "stocks": 190000.0,
@@ -1985,6 +1973,20 @@
    "total": 1456498.12,
    "total_incl_blocked": 1476882.95,
    "total_family": 2391498.12,
+   "debts": 100000,
+   "source": "автообновление GitHub Actions"
+  },
+  {
+   "date": "2026-12-22",
+   "stocks": 316725.04,
+   "funds": 704289.19,
+   "cash": 30000,
+   "save_wife": 1035000,
+   "blocked_rub": 20384.83,
+   "iis": 400393.71,
+   "total": 1451407.94,
+   "total_incl_blocked": 1471792.77,
+   "total_family": 2386407.94,
    "debts": 100000,
    "source": "автообновление GitHub Actions"
   }
