@@ -1,20 +1,20 @@
 {
  "meta": {
   "title": "Инвестиционный портфель — сводные прогнозы Т-Банка и дивиденды",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "currency": "RUB",
   "sources": {
-   "forecasts": "T-Invest API (консенсус-прогнозы аналитиков) — на 31.12.2026 (автообновление GitHub Actions)",
+   "forecasts": "T-Invest API (консенсус-прогнозы аналитиков) — на 01.01.2027 (автообновление GitHub Actions)",
    "dividends": "tbank.ru/invest/stocks/<тикер>/dividends/ + smart-lab.ru/dividends (08.10.2026)",
    "strategy": "Т-Инвестиции, стратегия по рынку акций от 01.08.2026",
    "funds": "investfunds.ru — стоимости паёв на 07.10.2026",
    "macro": "cbr.ru — ключевая ставка 14,00% (решение от 11.09.2026)",
    "prev_close": "iss.moex.com (MOEX ISS, блок securities.PREVPRICE) — цены закрытия 07.10.2026",
-   "prices": "MOEX ISS: текущие цены — 31.12.2026 (интрадей), цены закрытия — 29.12.2026; автообновление GitHub Actions",
+   "prices": "MOEX ISS: текущие цены — 01.01.2027 (интрадей), цены закрытия — 29.12.2026; автообновление GitHub Actions",
    "iis": "MOEX ISS — цены облигаций (% номинала + НКД) и купоны 17.11.2026; auto_update.py, второй счёт ИИС"
   },
   "disclaimer": "Материал носит информационный характер и не является индивидуальной инвестиционной рекомендацией. Прогнозные дивиденды не гарантированы.",
-  "forecasts_date": "2026-12-31"
+  "forecasts_date": "2027-01-01"
  },
  "summary": {
   "total_value": 1452454.28,
@@ -89,7 +89,7 @@
    "day_change_pct": 0.17,
    "prev_date": "2026-12-29",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 10,
@@ -112,7 +112,7 @@
    "day_change_pct": 0.41,
    "prev_date": "2026-12-29",
    "n_forecasts": 12,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 12,
@@ -135,7 +135,7 @@
    "day_change_pct": 1.68,
    "prev_date": "2026-12-29",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 13,
@@ -158,7 +158,7 @@
    "day_change_pct": -0.02,
    "prev_date": "2026-12-29",
    "n_forecasts": 10,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 15,
@@ -181,7 +181,7 @@
    "day_change_pct": 1.63,
    "prev_date": "2026-12-29",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 16,
@@ -204,7 +204,7 @@
    "day_change_pct": 0.93,
    "prev_date": "2026-12-29",
    "n_forecasts": 2,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 18,
@@ -227,7 +227,7 @@
    "day_change_pct": 1.01,
    "prev_date": "2026-12-29",
    "n_forecasts": 12,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 20,
@@ -250,7 +250,7 @@
    "day_change_pct": 1.62,
    "prev_date": "2026-12-29",
    "n_forecasts": 11,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 21,
@@ -273,7 +273,7 @@
    "day_change_pct": 0.35,
    "prev_date": "2026-12-29",
    "n_forecasts": 8,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 23,
@@ -317,7 +317,7 @@
    "day_change_pct": 0.87,
    "prev_date": "2026-12-29",
    "n_forecasts": 5,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 32,
@@ -340,7 +340,7 @@
    "day_change_pct": 0.8,
    "prev_date": "2026-12-29",
    "n_forecasts": 10,
-   "prognosis_date": "2026-12-31"
+   "prognosis_date": "2027-01-01"
   },
   {
    "n": 36,
@@ -505,7 +505,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-08",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 38,
@@ -530,7 +530,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-08",
     "n_forecasts": 12,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 37,
@@ -555,7 +555,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 14,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 38,
@@ -580,7 +580,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 14,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 39,
@@ -605,7 +605,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 40,
@@ -630,7 +630,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 13,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 41,
@@ -655,7 +655,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 5,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 42,
@@ -680,7 +680,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 12,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 43,
@@ -705,7 +705,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 2,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 44,
@@ -753,7 +753,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 1,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 46,
@@ -778,7 +778,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 11,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 47,
@@ -803,7 +803,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 11,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    },
    {
     "n": 48,
@@ -828,7 +828,7 @@
     "day_change_pct": 0,
     "prev_date": "2026-12-18",
     "n_forecasts": 2,
-    "prognosis_date": "2026-12-31"
+    "prognosis_date": "2027-01-01"
    }
   ]
  },
@@ -864,18 +864,6 @@
   "note": "Отдельный блок: не учитывается в долях, потенциале и дивидендных расчётах основного портфеля; входит только в семейный итог. Доходность — по тарифу «Сэйв» её аккаунта."
  },
  "history": [
-  {
-   "date": "2023-12-01",
-   "stocks": 195822.0,
-   "funds": 188409.0,
-   "cash": null,
-   "save_wife": 150000.0,
-   "blocked_rub": null,
-   "total": 384231.0,
-   "total_incl_blocked": null,
-   "total_family": 534231.0,
-   "source": "помесячные данные пользователя: остатки на 1-е число (Сэйв жены; Тинькоф — акции; IH+БКС — фонды; кэш не указан)"
-  },
   {
    "date": "2024-01-01",
    "stocks": 199407.0,
@@ -1992,6 +1980,20 @@
   },
   {
    "date": "2026-12-31",
+   "stocks": 322487.24,
+   "funds": 699573.33,
+   "cash": 30000,
+   "save_wife": 1035000,
+   "blocked_rub": 20384.83,
+   "iis": 400393.71,
+   "total": 1452454.28,
+   "total_incl_blocked": 1472839.11,
+   "total_family": 2387454.28,
+   "debts": 100000,
+   "source": "автообновление GitHub Actions"
+  },
+  {
+   "date": "2027-01-01",
    "stocks": 322487.24,
    "funds": 699573.33,
    "cash": 30000,
