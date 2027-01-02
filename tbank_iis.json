@@ -1,13 +1,13 @@
 {
  "account": "2136583875",
- "generated_at": "2027-01-01 13:45:54",
+ "generated_at": "2027-01-02 12:22:45",
  "totals": {
   "totalAmountShares": {
-   "value": 407254.01,
+   "value": 410869.65,
    "currency": "rub"
   },
   "totalAmountEtf": {
-   "value": 1366.56,
+   "value": 1366.72,
    "currency": "rub"
   },
   "totalAmountCurrencies": {
@@ -15,7 +15,7 @@
    "currency": "rub"
   },
   "totalAmountPortfolio": {
-   "value": 408645.73,
+   "value": 412261.53,
    "currency": "rub"
   }
  },
@@ -45,13 +45,13 @@
    "instrumentType": "Etf",
    "currency": "rub",
    "qty": 8.0,
-   "price": 170.82,
+   "price": 170.84,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 168.94,
-   "value": 1366.56,
-   "expected_yield": 15.03,
+   "value": 1366.72,
+   "expected_yield": 15.19,
    "blocked": false
   },
   {
@@ -62,13 +62,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 160.0,
-   "price": 276.47,
+   "price": 277.12,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 267.4,
-   "value": 44235.2,
-   "expected_yield": 1451.2,
+   "value": 44339.2,
+   "expected_yield": 1555.2,
    "blocked": false
   },
   {
@@ -79,13 +79,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 160.0,
-   "price": 270.26,
+   "price": 270.8,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 282.12,
-   "value": 43241.6,
-   "expected_yield": -1897.6,
+   "value": 43328.0,
+   "expected_yield": -1811.2,
    "blocked": false
   },
   {
@@ -96,13 +96,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 20.0,
-   "price": 1935.0,
+   "price": 1942.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 1929.5,
-   "value": 38700.0,
-   "expected_yield": 110.0,
+   "value": 38840.0,
+   "expected_yield": 250.0,
    "blocked": false
   },
   {
@@ -113,13 +113,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 12.0,
-   "price": 3190.0,
+   "price": 3188.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 3111.5,
-   "value": 38280.0,
-   "expected_yield": 942.0,
+   "value": 38256.0,
+   "expected_yield": 918.0,
    "blocked": false
   },
   {
@@ -130,13 +130,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 6.0,
-   "price": 5128.0,
+   "price": 5321.5,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 5346.0,
-   "value": 30768.0,
-   "expected_yield": -1308.0,
+   "value": 31929.0,
+   "expected_yield": -147.0,
    "blocked": false
   },
   {
@@ -147,13 +147,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 39.0,
-   "price": 744.0,
+   "price": 770.0,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 750.5,
-   "value": 29016.0,
-   "expected_yield": -253.5,
+   "value": 30030.0,
+   "expected_yield": 760.5,
    "blocked": false
   },
   {
@@ -164,13 +164,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 170.0,
-   "price": 163.12,
+   "price": 163.34,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 155.54,
-   "value": 27730.4,
-   "expected_yield": 1288.6,
+   "value": 27767.8,
+   "expected_yield": 1326.0,
    "blocked": false
   },
   {
@@ -181,13 +181,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 470000.0,
-   "price": 0.058,
+   "price": 0.0589,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 0.0535,
-   "value": 27269.4,
-   "expected_yield": 2115.0,
+   "value": 27701.8,
+   "expected_yield": 2547.4,
    "blocked": false
   },
   {
@@ -198,13 +198,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 15000.0,
-   "price": 1.726,
+   "price": 1.734,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 1.6795,
-   "value": 25890.0,
-   "expected_yield": 697.5,
+   "value": 26010.0,
+   "expected_yield": 817.5,
    "blocked": false
   },
   {
@@ -215,13 +215,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 270.0,
-   "price": 92.15,
+   "price": 94.33,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 88.74,
-   "value": 24880.5,
-   "expected_yield": 920.7,
+   "value": 25469.1,
+   "expected_yield": 1509.3,
    "blocked": false
   },
   {
@@ -232,13 +232,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 40000.0,
-   "price": 0.6218,
+   "price": 0.621,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 0.6082,
-   "value": 24872.0,
-   "expected_yield": 544.0,
+   "value": 24840.0,
+   "expected_yield": 512.0,
    "blocked": false
   },
   {
@@ -249,13 +249,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 463.0,
-   "price": 52.07,
+   "price": 52.25,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 51.03,
-   "value": 24108.41,
-   "expected_yield": 481.52,
+   "value": 24191.75,
+   "expected_yield": 564.86,
    "blocked": false
   },
   {
@@ -266,13 +266,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 6.0,
-   "price": 3485.0,
+   "price": 3470.5,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 3273.3,
-   "value": 20910.0,
-   "expected_yield": 1270.0,
+   "value": 20823.0,
+   "expected_yield": 1183.0,
    "blocked": false
   },
   {
@@ -283,13 +283,13 @@
    "instrumentType": "Share",
    "currency": "rub",
    "qty": 170.0,
-   "price": 43.25,
+   "price": 43.2,
    "price_raw_pct_nominal": null,
    "nominal": null,
    "nkd": null,
    "avg_price": 40.35,
-   "value": 7352.5,
-   "expected_yield": 493.0,
+   "value": 7344.0,
+   "expected_yield": 484.5,
    "blocked": false
   }
  ]
